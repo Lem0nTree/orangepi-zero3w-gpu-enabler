@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() { echo "Usage: $0 COMMAND [ARGS...]"; }
+if (( $# == 0 )); then usage >&2; exit 2; fi
+case $1 in -h|--help) usage; exit 0 ;; esac
+
+if [[ ! -r /dev/dri/renderD128 || ! -w /dev/dri/renderD128 ]]; then
+  echo 'Need read/write access to /dev/dri/renderD128. Check the driver and render group.' >&2
+  exit 1
+fi
+root=/opt/powervr
+if [[ ! -f $root/icd/pvr_icd.json ]]; then
+  echo 'Missing PowerVR ICD. Run ./install.sh first.' >&2
+  exit 1
+fi
+
+unset VK_DRIVER_FILES VK_ADD_DRIVER_FILES
+export VK_ICD_FILENAMES=$root/icd/pvr_icd.json
+export LIBGL_DRIVERS_PATH=$root/dri
+export LD_LIBRARY_PATH="$root/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PATH="$root/bin:$PATH"
+exec "$@"

@@ -1,0 +1,8 @@
+{
+  "name": "orangepi-zero3w-gpu-enabler",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "1.58.2"
+  }
+}
