@@ -35,7 +35,7 @@ done
 mode=${mode:---install}
 (( EUID != 0 )) || die 'Run as your normal user, without sudo.'
 [[ $(uname -r) == "$kernel" && $(uname -m) == aarch64 ]] || die "Requires arm64 and kernel $kernel."
-grep -Fxq 'BOARD_NAME="Orange Pi Zero 3W"' /etc/armbian-release &&
+grep -qx BOARD=orangepizero3w /etc/armbian-release &&
   grep -qx VERSION_CODENAME=trixie /etc/os-release &&
   [[ $(getconf GNU_LIBC_VERSION) == 'glibc 2.41' ]] || die 'Requires Orange Pi Zero 3W with Armbian Trixie and glibc 2.41.'
 [[ -d /proc/device-tree/soc@3000000/gpu@1800000 ]] || die 'Missing stock GPU device tree node.'
@@ -333,7 +333,7 @@ grep -F 'opp count:4' load.log || die 'Unexpected DVFS operating points'
 # The normal clock adjustment contains "hang" inside "change".
 grep -vF 'warning: default clk_rate is NOT set in DTS, set it to default:600000000' load.log |
   grep -vE 'pvrsrvkm 1800000\.gpu: change default clk_rate to max opp freq:[0-9]+ volt:[0-9]+$' > filtered.log
-if grep -Ei 'BUG:|WARNING:|Oops:|panic|Call trace|PVR.*(Error|failed|hang|reset|\bfault|timeout)' filtered.log; then
+if grep -Ei 'BUG:|WARNING:|Oops:|panic|Call trace|PVR.*(Error|failed|\bhang|reset|\bfault|timeout)' filtered.log; then
   die 'Inspect kernel log before enabling late load'
 fi
 systemd-analyze verify "$tmp/gpu-late.service"

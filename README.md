@@ -100,7 +100,7 @@ This disables and removes the service, removes the module file and deletes the e
 | `libVK_IMG.so` | `6bbb29dff35d3b80886d6007aab45f892e399789dcc7a1b2586361a15242db12` |
 | `pvr_dri.so` | `282441affd17f8194b78347db5a6f2bd91d143e5ebee5391c72320e63a62ef01` |
 
-Thanks to [Haidegger22](https://github.com/Haidegger22/orangepi-zero3w-gpu-npu-vpu-debian11) and [Incipiens’ Orange Pi Zero 3W GPU and VPU guide](https://github.com/Incipiens/OrangePiZero%33W-GPU-VPU) for documenting the board bring-up.
+Thanks to [Haidegger22](https://github.com/Haidegger22/orangepi-zero3w-gpu-npu-vpu-debian11) and [Incipiens’ Orange Pi Zero 3W GPU and VPU guide](https://github.com/Incipiens/OrangePiZero3W-GPU-VPU) for documenting the board bring-up.
 
 ## License
 
